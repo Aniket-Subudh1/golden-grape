@@ -1,4 +1,5 @@
 import type { CollectionSlug, Field, FieldHook, PayloadRequest, TextField } from 'payload';
+import type { EmptyIcon } from '@/components/admin/empty-list';
 
 // Admin building blocks shared by several collections and globals. The admin is used by non-technical staff
 // (docs/03-CODING-LAWS.md): everyday words in the four languages, no codes, cents, paths or IDs on screen.
@@ -130,7 +131,8 @@ export const boolCell = (yesTone: Tone = 'success') => ({ Cell: { path: '@/compo
 export const signedCell = { Cell: '@/components/admin/cells#SignedCell' };
 
 /** The list's first-use state: what it is for and a button to add the first one (components/admin/empty-list.tsx). */
-export const emptyList = (empty: { icon: string; title: Label; text: Label; action?: Label; evenFiltered?: boolean }) => ({
+// `icon` is typed: an icon missing from the component's map crashed the page (price lists, APPLUX 23 Nov).
+export const emptyList = (empty: { icon: EmptyIcon; title: Label; text: Label; action?: Label; evenFiltered?: boolean }) => ({
   beforeListTable: [{ path: '@/components/admin/empty-list', clientProps: empty }],
 });
 

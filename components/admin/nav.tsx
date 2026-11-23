@@ -99,6 +99,7 @@ export const GROUPS: {
       { label: 'invoices', slug: 'invoices', icon: 'quotations', roles: ['sales', 'manager'] },
       { label: 'creditNotes', slug: 'creditNotes', icon: 'quotations', roles: ['sales', 'manager'] },
       { label: 'deliveryNotes', slug: 'deliveryNotes', icon: 'quotations', roles: ['sales', 'manager'] },
+      { label: 'giftCards', slug: 'giftCards', icon: 'bookings', roles: ['sales', 'manager'], module: 'giftCards' },
       { label: 'posImports', slug: 'posImports', icon: 'importExport', module: 'pos' },
       { label: 'outbox', slug: 'outbox', icon: 'movements', module: 'pos' },
     ],
@@ -116,6 +117,7 @@ export const GROUPS: {
     items: [
       { label: 'customers', slug: 'customers', icon: 'users' },
       { label: 'customerGroups', slug: 'customerGroups', icon: 'groups' },
+      { label: 'loyalty', slug: 'loyaltyLedger', icon: 'star', roles: ['sales', 'manager'], module: 'loyalty' },
       { label: 'cateringRequests', slug: 'cateringRequests', icon: 'requests' },
       // Catering quotations: reachable from the menu, not only from a request (APPLUX report 4, §7).
       { label: 'quotations', slug: 'quotations', icon: 'quotations' },

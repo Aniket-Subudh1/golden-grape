@@ -514,10 +514,19 @@ export const loyaltyLedger: CollectionConfig = {
       'Jeder gesammelte, eingelöste oder verfallene Punkt. Zum Korrigieren eine Zeile mit einer Zahl (negativ zum Abziehen) und dem Grund hinzufügen.',
       'Cada ponto ganho, usado ou expirado. Para corrigir o saldo de um cliente, adicione uma linha com um número (negativo para retirar) e o motivo.',
     ),
-    components: addButton(
-      'loyaltyLedger',
-      l('Corriger des points', 'Correct points', 'Punkte korrigieren', 'Corrigir pontos'),
-    ),
+    components: {
+      ...addButton('loyaltyLedger', l('Corriger des points', 'Correct points', 'Punkte korrigieren', 'Corrigir pontos')),
+      ...emptyList({
+        icon: 'customers',
+        title: l('Aucun point pour l’instant', 'No points yet', 'Noch keine Punkte', 'Ainda sem pontos'),
+        text: l(
+          'Les points apparaissent ici dès qu’un client en gagne sur une commande terminée. Le solde de chaque client est aussi sur sa fiche.',
+          'Points appear here as soon as a customer earns some on a completed order. Each customer’s balance is also on their page.',
+          'Punkte erscheinen hier, sobald ein Kunde mit einer abgeschlossenen Bestellung welche sammelt. Der Stand steht auch beim Kunden.',
+          'Os pontos aparecem aqui assim que um cliente os ganha numa encomenda concluída. O saldo de cada cliente está também na sua ficha.',
+        ),
+      }),
+    },
   },
   access: { read: staffOrSelf('customer'), create: isStaff('manager', 'sales'), update: none, delete: none },
   hooks: {
@@ -672,7 +681,20 @@ export const giftCards: CollectionConfig = {
       'Auf der Website verkaufte und hier ausgestellte Karten. Eine Karte wird auf der Website oder beim Verkauf eingelöst, auf einmal oder mehrmals.',
       'Cartões vendidos no site e emitidos aqui. Um cartão usa-se no site ou na venda, de uma vez ou em várias.',
     ),
-    components: addButton('giftCards', l('Émettre une carte', 'Issue a card', 'Karte ausstellen', 'Emitir um cartão')),
+    components: {
+      ...addButton('giftCards', l('Émettre une carte', 'Issue a card', 'Karte ausstellen', 'Emitir um cartão')),
+      ...emptyList({
+        icon: 'bookings',
+        title: l('Aucune carte cadeau', 'No gift cards', 'Keine Geschenkkarten', 'Sem cartões-presente'),
+        text: l(
+          'Les cartes vendues sur le site et celles émises ici apparaissent dans cette liste, avec leur solde et leur historique.',
+          'Cards sold on the website and cards issued here appear in this list, with their balance and history.',
+          'Auf der Website verkaufte und hier ausgestellte Karten erscheinen hier, mit Guthaben und Verlauf.',
+          'Os cartões vendidos no site e os emitidos aqui aparecem nesta lista, com o saldo e o histórico.',
+        ),
+        action: l('Émettre une carte', 'Issue a card', 'Karte ausstellen', 'Emitir um cartão'),
+      }),
+    },
   },
   access: {
     read: isStaff('manager', 'sales'),

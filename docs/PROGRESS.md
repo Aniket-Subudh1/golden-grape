@@ -79,6 +79,16 @@ Format: `Q-nn · question · owner · blocks: Mx.y · status`.
 
 ## 4. Log
 
+### 2026-11-23 · APPLUX module check: price lists crash, loyalty and gift cards in the menu
+APPLUX switched the modules on in production and opened each new page.
+
+| Point | Cause → change |
+|---|---|
+| Prix et remises › Listes de prix: "This page couldn't load" (production log: "Element type is invalid … got: undefined") | The empty price list shows the first-use message with `icon: 'formats'`, which `components/admin/empty-list.tsx` did not have: React received `undefined`. Added `formats` (Layers). `emptyList()` now takes `EmptyIcon` instead of `string`, so a missing icon is a type error (checked: without the fix, `tsc` names `modules/promotions/collections.ts:181`) |
+| Loyalty and gift cards: no menu entry | Both screens existed (`loyaltyLedger`: every point earned, used, expired or corrected; `giftCards`: balance, status and history per card, "Émettre une carte") but were not in the sidebar. Added: Ventes › Cartes cadeaux (module Cartes cadeaux) and Clients et demandes › Fidélité (module Fidélité), sales and managers, 4 languages. Both lists got a first-use message instead of Payload's "no results, remove a filter" |
+
+- **Checked (production build, throwaway replica set :27018, seeded, every module on, signed in as admin):** 108 pages: the dashboard, the 7 custom pages, every collection's list and create form (41 × 2), 5 globals and 11 staff screens: none crashes and none logs a page error, except the internal gift-card ledger, which is hidden from the menu by design and answers "Rien n'a été trouvé". Price list: empty state, then "Ajouter une liste" → name, a line (Douro Reserva 2019, 12,50 €) → saved ("Ajouté"), listed. Gift cards and Fidélité: in the menu, open, first-use message. `npm run check` 365.
+
 ### 2026-11-22 · APPLUX final checks: front-end UX corrections
 APPLUX's final basic checks pass (delivery restrictions with mixed baskets, distance ranges in the back office). Four UX points, plus "check desktop and mobile for similar issues". Each traced to its cause first.
 

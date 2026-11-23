@@ -1,4 +1,4 @@
-import { ArrowLeftRight, CalendarCheck, ClipboardCheck, MapPin, Package, ShoppingBag, Store, Tags, Ticket, TriangleAlert, UsersRound } from 'lucide-react';
+import { ArrowLeftRight, CalendarCheck, ClipboardCheck, Layers, MapPin, Package, ShoppingBag, Store, Tags, Ticket, TriangleAlert, UsersRound } from 'lucide-react';
 import ListLink from './list-link';
 import type { PaginatedDocs } from 'payload';
 import type { Label } from '@/lib/admin';
@@ -12,6 +12,7 @@ const ICONS = {
   products: Package,
   categories: Tags,
   producers: Store,
+  formats: Layers,
   counts: ClipboardCheck,
   movements: ArrowLeftRight,
   lowStock: TriangleAlert,
