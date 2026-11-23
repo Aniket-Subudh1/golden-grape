@@ -94,7 +94,8 @@ export function nextWeekly(weekdays: number[], time: string, now: Date = new Dat
 type Slot = { day: string; open: string; close: string };
 
 const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+/** The first letter only ("novembro de 2026" → "Novembro de 2026"; CSS `capitalize` would raise "De" too). */
+export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const MONDAY_FIRST = [1, 2, 3, 4, 5, 6, 0];
 
 /** Monday-first week: each day's name in `locale` and its slots ("10:00 — 18:00"); `slots` is '' when closed. */

@@ -99,7 +99,7 @@ export default async function AttendancePage({ searchParams }: PageProps<'/staff
         <Link href={`/staff/attendance?tab=month&month=${shiftMonth(month, -1)}`} aria-label={a.prev} className="border-border grid h-9 w-9 place-items-center rounded-lg border bg-white">
           <ChevronLeft className="h-4 w-4" />
         </Link>
-        <p className="min-w-36 text-center font-medium capitalize">{monthName}</p>
+        <p className="min-w-36 text-center font-medium first-letter:uppercase">{monthName}</p>
         <Link href={`/staff/attendance?tab=month&month=${shiftMonth(month, 1)}`} aria-label={a.next} className="border-border grid h-9 w-9 place-items-center rounded-lg border bg-white">
           <ChevronRight className="h-4 w-4" />
         </Link>
@@ -137,7 +137,7 @@ export default async function AttendancePage({ searchParams }: PageProps<'/staff
                   .map((s) => (
                     <li key={s.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                       <span className="min-w-0 flex-1">
-                        <span className="block font-medium capitalize">{dayFmt.format(new Date(`${s.day}T12:00:00Z`))}</span>
+                        <span className="block font-medium first-letter:uppercase">{dayFmt.format(new Date(`${s.day}T12:00:00Z`))}</span>
                         <span className="text-ink/60 inline-flex flex-wrap items-center gap-x-1 text-xs tabular-nums">
                           <Clock className="h-3 w-3" aria-hidden />
                           {clock.format(new Date(s.checkIn!))} – {s.checkOut ? clock.format(new Date(s.checkOut)) : <b className="text-amber-700">{a.missing}</b>}

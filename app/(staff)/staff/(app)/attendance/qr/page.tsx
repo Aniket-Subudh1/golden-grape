@@ -25,7 +25,7 @@ export default async function AttendanceQrPage() {
     <StaffPage title={t.attendance.qrTitle} back={{ href: '/staff/attendance', label: t.back }} width="wide">
       <RefreshAfter ms={untilMidnight} />
       <div className="gg-card mx-auto grid max-w-xl justify-items-center gap-5 p-6 text-center md:p-10">
-        <p className="text-ink/60 text-sm capitalize">{day}</p>
+        <p className="text-ink/60 text-sm first-letter:uppercase">{day}</p>
         {/* qrcode's own SVG output: generated here from our URL, no user input. */}
         <div className="w-full max-w-[min(70vh,420px)] [&_svg]:h-auto [&_svg]:w-full" data-testid="venue-qr" data-url={url} dangerouslySetInnerHTML={{ __html: svg }} />
         <p className="text-ink/70 max-w-sm text-sm">{t.attendance.qrText}</p>

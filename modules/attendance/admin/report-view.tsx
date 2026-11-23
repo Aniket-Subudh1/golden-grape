@@ -3,7 +3,7 @@ import { Gutter } from '@payloadcms/ui';
 import { redirect } from 'next/navigation';
 import type { AdminViewServerProps } from 'payload';
 import { hasRole } from '@/lib/access';
-import { hoursAndMinutes, today } from '@/lib/time';
+import { capitalize, hoursAndMinutes, today } from '@/lib/time';
 import { langOf } from '@/modules/sales/admin/text';
 import { isModuleOn } from '@/modules/settings/service';
 import { monthlyReport, whoIsIn } from '../service';
@@ -85,7 +85,7 @@ export default async function AttendanceReportView({ initPageResult, params, sea
               <section className="gg-card">
                 <header className="gg-card__head">
                   <div>
-                    <h2 style={{ textTransform: 'capitalize' }}>{monthName}</h2>
+                    <h2>{capitalize(monthName)}</h2>
                     <p>
                       <a href={`/admin/attendance-report?month=${shiftMonth(month, -1)}`}>{t.prev}</a>
                       {' · '}
@@ -127,7 +127,7 @@ export default async function AttendanceReportView({ initPageResult, params, sea
                               </td>
                               {report.days.map((d) => (
                                 <td key={d} style={p.days[d]?.open ? { color: '#b45309', fontWeight: 600 } : undefined}>
-                                  {p.days[d] ? (p.days[d].open && !p.days[d].minutes ? '?' : (p.days[d].minutes / 60).toFixed(1)) : ''}
+                                  {p.days[d] ? (p.days[d].open && !p.days[d].minutes ? '?' : hoursAndMinutes(p.days[d].minutes)) : ''}
                                 </td>
                               ))}
                               <td>

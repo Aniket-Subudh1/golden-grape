@@ -373,6 +373,8 @@ const docLines = (): Field => ({
   name: 'lines',
   type: 'array',
   label: l('Lignes', 'Lines', 'Zeilen', 'Linhas'),
+  // Row titles in the admin's language ("Linha 01", not Payload's English "Line 01").
+  labels: { singular: l('Ligne', 'Line', 'Zeile', 'Linha'), plural: l('Lignes', 'Lines', 'Zeilen', 'Linhas') },
   fields: [
     { name: 'name', type: 'text', required: true, label: l('Désignation', 'Description', 'Bezeichnung', 'Designação'), admin: { width: '40%' } },
     { name: 'qty', type: 'number', required: true, label: l('Quantité', 'Quantity', 'Menge', 'Quantidade'), admin: { width: '12%' } },
