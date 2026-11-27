@@ -14,6 +14,13 @@ Requires Node `^22.23.4` or `>=24.22.1`.
 
 Before writing code, read `docs/00-START-HERE.md`.
 
+## Production
+
+- [Deployment guide](docs/handover/deployment.md): requirements, environment variables, database, media (S3), build and run (PM2 + nginx, or Docker), reverse proxy, scheduled jobs, backups.
+- [Go-live checklist](docs/handover/go-live-checklist.md): infrastructure, back-office settings and final tests before opening.
+
+This release (Phase 1) runs on its own: orders and reservations are paid on site or by bank transfer, with no wallee or CashMag connection and no variable for either.
+
 ## Scheduled jobs
 
 The host's cron calls `GET /api/cron/<job>` with `Authorization: Bearer $CRON_SECRET` (`scripts/server/gg-job.sh`, installed as `/usr/local/bin/gg-job`). The schedule is `scripts/server/golden-grape-jobs.cron`, copied by hand to `/etc/cron.d/golden-grape-jobs`; it assumes the server runs on Europe/Luxembourg time.

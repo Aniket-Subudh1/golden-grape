@@ -17,7 +17,7 @@ Update this file at the end of every task (`00-START-HERE.md` §2). The newest l
 | M3.3 | Reviews, attendance, dashboard, POS CSV | P3 | Sun 15 Nov | Built (17 Nov, local), awaiting the owner's check: T1–T6. Live Google data waits for DEP-09, a real CashMag file for DEP-11 | — |
 | M4.1 | wallee | P4 $300 | after authorisation | Not started | — |
 | M4.2 | CashMag + outbox | P4 | after DEP-11 | Not started | — |
-| M4.3 | Hardening + handover | P4 | after M4.1/M4.2 | Not started | — |
+| M4.3 | Hardening + handover | P4 | after M4.1/M4.2 | Started early for the Phase 1 launch (27 Nov): T1 dependency audit, T5 `deployment.md` and `go-live-checklist.md`; the rest after M4.1/M4.2 | — |
 
 | Payment | Amount | Release gate passed | Requested | Released |
 |---|---|---|---|---|
@@ -78,6 +78,22 @@ Format: `Q-nn · question · owner · blocks: Mx.y · status`.
 | A-15 | Until DEP-07: a catering menu line starts at the super-reduced rate (3 %, a meal served at the event), extra lines at the standard rate (17 %); staff choose the rate per line | Q-12 (11 Nov) | — |
 
 ## 4. Log
+
+### 2026-11-27 · Phase 1 launch: review, deployment guide, handover to APPLUX's repository
+APPLUX (Roberto, 27 Nov): the client wants the site live before the end of the year, as it is now: takeaway orders and reservations paid on site, no online payment and no live CashMag. Asked: a thorough review with remaining issues fixed, the complete latest version in APPLUX's GitHub repository, deployment instructions (environment variables, database, dependencies) with no credential committed, and confirmation that it runs without wallee and CashMag. APPLUX handles production, security, backups, final tests and the deployment on the official domain.
+
+| Point | Finding → change |
+|---|---|
+| Secrets in the repository | `git log --all -p` searched for connection strings with a password, AWS, Google and GitHub keys, private keys, `SMTP_PASS`/`PAYLOAD_SECRET` values: none. No `.env`, prototype, `media/`, client spreadsheet or report was ever committed. The docs name APPLUX's Atlas host and database user (no password) |
+| Dependencies | `npm audit --omit=dev`: `mongoose` 8.24.1 (critical: `sanitizeFilter`, prototype pollution), pinned exactly by `@payloadcms/db-mongodb` 3.92.1 → `overrides` 8.24.7 (Payload 3.94.2's own version). `dompurify` 3.4.15 (low, admin code editor) → 3.4.17. Left: `happy-dom` (high) through `@lexical/headless`, never loaded (Payload's rich text does not import `@lexical/headless/dom`, and no visitor HTML is parsed); justified in `deployment.md` §10 |
+| Without wallee and CashMag | Only the `manual` payment provider and the `csv` till adapter exist; no code, env var or job calls either service. Choices: takeaway on site or transfer, delivery by transfer, table on site (`PAYMENT_CHOICES`) |
+| Access and exposure | Catalogue, settings, team and customer data: staff roles or the customer's own records only; customers cannot set group, price list or credit fields; cron routes need `CRON_SECRET`; e-mail links are HMACs of `PAYLOAD_SECRET`; GraphQL off. Rate limits read the first `X-Forwarded-For` hop: the proxy must overwrite it (documented, with the CDN case) |
+| Configuration, not code (in the checklist) | With no bank account in Infos de la boutique, a transfer order (every delivery) is accepted and shows no IBAN. Tracked products at 0 show "Épuisé" until a stock count (Q-15). Without S3, uploads go to `./media` in the release folder, lost at the next release |
+
+- **Docs:** `docs/handover/deployment.md` (requirements, env template and table, keeping `PAYLOAD_SECRET`, the existing Atlas database, the data scripts' `--check` loop, never `seed` on production, S3 copy, PM2 + nginx install, Docker, proxy, cron, backups, limits, smoke checks) and `docs/handover/go-live-checklist.md` (infrastructure, back office, final tests, Phase 2); README and `.env.example` link them; 02 §1 records the overrides.
+- **Checked:** `npm run check` 365, `npm run test:int` 165 (both before and after the overrides), `npm run build`. E2e on a production build against a throwaway replica set (:27018, seeded, opening stock posted through `postMovements`): 31 passed, 8 skipped by design (one-device journeys). Without opening stock, the 3 checkout journeys fail on every device at "Ajouter au panier" (the wine is "Épuisé"), as the spec's header says.
+- **Not done:** the Docker image was not built (no Docker on this machine); the guide has not been dry-run on a fresh server (M4.3 AC-06); production and its database were not touched.
+- **Repository:** `main` with its full history pushed to APPLUX's private repository `dev-applux/GoldenGrape`, beside `origin`, which the current server still deploys from.
 
 ### 2026-11-23 · APPLUX module check: price lists crash, loyalty and gift cards in the menu
 APPLUX switched the modules on in production and opened each new page.
