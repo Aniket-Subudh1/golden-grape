@@ -78,6 +78,10 @@
     "typescript": "^5",
     "vitest": "5.0.5"
   },
+  "overrides": {
+    "mongoose": "8.24.7",
+    "dompurify": "3.4.17"
+  },
   "engines": {
     "node": "^22.23.4 || >=24.22.1"
   }
