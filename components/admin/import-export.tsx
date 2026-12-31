@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import type { AdminViewServerProps, Field } from 'payload';
 import { hasRole } from '@/lib/access';
 import CatalogueFiles, { type FieldOptions } from '@/modules/catalogue/admin/catalogue-files';
+import PhotoFiles from '@/modules/catalogue/admin/photo-files';
 import { TEMPLATE_COLUMNS } from '@/modules/catalogue/import';
 import StockFiles from '@/modules/inventory/admin/stock-files';
 import PosFiles from '@/modules/pos/admin/pos-files';
@@ -12,8 +13,8 @@ import { isModuleOn } from '@/modules/settings/service';
 import { adminText } from './text';
 
 // The back-office Import / Export page (`admin.components.views.importExport`, /admin/import-export): products in and
-// out as spreadsheets, a stock count from a file, the stock movements as CSV (client request, 7 Nov). Managers and
-// stock staff; every action checks the role again on the server.
+// out as spreadsheets, a stock count from a file, the stock movements as CSV (client request, 7 Nov); product photos by
+// reference (31 Dec, managers). Managers and stock staff; every action checks the role again on the server.
 
 type Lang = 'fr' | 'en' | 'de' | 'pt';
 type Option = { value: string; label: Record<Lang, string> };
@@ -82,6 +83,7 @@ export default async function ImportExportView({ initPageResult, params, searchP
           {options ? (
             <>
               <CatalogueFiles columns={columns} options={options} />
+              {hasRole(req.user, ['manager']) && <PhotoFiles />}
               <StockFiles />
               {pos && <PosFiles initial={reopen} />}
             </>

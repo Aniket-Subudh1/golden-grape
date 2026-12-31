@@ -79,6 +79,16 @@ Format: `Q-nn · question · owner · blocks: Mx.y · status`.
 
 ## 4. Log
 
+### 2026-12-31 · Product photos in bulk, matched by reference (APPLUX request)
+APPLUX: the Import / Export page could not import product photos; add a bulk upload that matches files to products by SKU (`GDP.jpg`, or `GDP_1.jpg`, `GDP_2.jpg`…), attaches them to "Photos et texte" and reports the unmatched files.
+
+- **Where:** Import / export › "Importer les photos des produits", in the four admin languages. Managers and admins: the existing rule for adding photos; stock staff do not see the section and the action refuses them.
+- **How:** choose the photos → the list shows each file's product, or why it has none (no such reference, format, size, same name twice) → "Importer les photos", one request per photo with progress. A photo that fails (connection, unreadable file) is listed and the others go on; importing again sends only what is missing.
+- **Rules:** photos already on a product stay first, in their order; imported ones follow by number. The same file again is skipped; a changed file under the same name replaces the photo, and the old one stays in the library. JPG, PNG, WebP, AVIF, 15 MB at most; the content is checked (a HEIC renamed `.jpg` is refused). The ALT text is the product's name. A photo named after any size goes to that size's product.
+- **Code:** `modules/catalogue/{photos.ts, actions.ts, admin/photo-files.tsx}`; hidden `media.importName`/`importSize`; audit action `catalogue.photo`; request limit 10 → 20 MB (`next.config.ts`, also for `proxy.ts`; nginx already allows 20). No migration, no new dependency, no new test (06 §1: no money, stock or numbering).
+- **Verified:** check 365 and int 165 pass, build passes. Production build on a throwaway replica set, in a browser: 14 mixed files (12 MB photo, accented name, sku ending in `_1`, two sizes of one product, truncated, renamed HEIC, duplicate, unknown, PDF), same files again, a changed file, a photo added between two, a lost request, stock role, product and shop pages, 390 px. Against a stand-in S3 server: four objects per photo; when the bucket refuses, no `media` document and no change to the product. **Not performed:** the e2e suite, the full §5a walk, the real bucket, deployment.
+- **Seen, not changed:** opening any product in the admin logs `Cannot read properties of undefined (reading 'id')` on the server (`OfferCell`, the "Prix et stock" list column); the page itself works.
+
 ### 2026-11-27 · Phase 1 launch: review, deployment guide, handover to APPLUX's repository
 APPLUX (Roberto, 27 Nov): the client wants the site live before the end of the year, as it is now: takeaway orders and reservations paid on site, no online payment and no live CashMag. Asked: a thorough review with remaining issues fixed, the complete latest version in APPLUX's GitHub repository, deployment instructions (environment variables, database, dependencies) with no credential committed, and confirmation that it runs without wallee and CashMag. APPLUX handles production, security, backups, final tests and the deployment on the official domain.
 

@@ -133,6 +133,7 @@ export const AUDIT_LABELS: Record<AuditAction, Label> = {
   'stock.count': l('Stock : inventaire validé', 'Stock: count posted', 'Bestand: Inventur gebucht', 'Stock: inventário validado'),
   'purchase.receive': l('Achats : marchandise reçue', 'Purchasing: goods received', 'Einkauf: Ware erhalten', 'Compras: mercadoria recebida'),
   'catalogue.import': l('Catalogue : import de fichier', 'Catalogue: file import', 'Katalog: Dateiimport', 'Catálogo: importação de ficheiro'),
+  'catalogue.photo': l('Catalogue : photo importée', 'Catalogue: photo imported', 'Katalog: Foto importiert', 'Catálogo: foto importada'),
   'quotation.created': l('Devis : préparé', 'Quotation: prepared', 'Angebot: erstellt', 'Orçamento: preparado'),
   'quotation.sent': l('Devis : envoyé au client', 'Quotation: sent to the customer', 'Angebot: an den Kunden gesendet', 'Orçamento: enviado ao cliente'),
   'quotation.viewed': l('Devis : consulté par le client', 'Quotation: viewed by the customer', 'Angebot: vom Kunden angesehen', 'Orçamento: visto pelo cliente'),

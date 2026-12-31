@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
   images: { minimumCacheTTL: 60 * 60 * 24 * 7 },
   cacheComponents: true,
   partialPrefetching: true,
-  // The back office's Import / Export page sends spreadsheets to server actions (default limit 1 MB).
-  experimental: { serverActions: { bodySizeLimit: '10mb' } },
+  // The back office's Import / Export page sends spreadsheets and photos to server actions (default limit 1 MB), through
+  // proxy.ts, which cuts a longer body short (default 10 MB). Same limit as nginx.
+  experimental: { serverActions: { bodySizeLimit: '20mb' }, proxyClientMaxBodySize: '20mb' },
   turbopack: {
     rules: {
       '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' },

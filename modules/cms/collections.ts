@@ -51,6 +51,10 @@ export const media: CollectionConfig = {
       },
     },
     { name: 'caption', type: 'text', localized: true, label: l('Légende (facultatif)', 'Caption (optional)', 'Bildunterschrift (optional)', 'Legenda (opcional)') },
+    // Set by the bulk photo import only (modules/catalogue/photos.ts): the reference and number the file was named
+    // after ("GDP_1") and its size, so the same file is not added twice and a newer one replaces it.
+    { name: 'importName', type: 'text', admin: { hidden: true } },
+    { name: 'importSize', type: 'number', admin: { hidden: true } },
   ],
 };
 

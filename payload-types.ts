@@ -309,6 +309,7 @@ export interface AuditLog {
     | 'stock.adjust'
     | 'stock.count'
     | 'catalogue.import'
+    | 'catalogue.photo'
     | 'purchase.receive'
     | 'quotation.created'
     | 'quotation.sent'
@@ -384,7 +385,8 @@ export interface Media {
    */
   alt: string;
   caption?: string | null;
-  _objectKey?: string | null;
+  importName?: string | null;
+  importSize?: number | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2667,7 +2669,8 @@ export interface CountersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
-  _objectKey?: T;
+  importName?: T;
+  importSize?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

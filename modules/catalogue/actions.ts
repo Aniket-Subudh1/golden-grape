@@ -9,6 +9,7 @@ import type { Locale } from '@/lib/i18n';
 import { today } from '@/lib/time';
 import { onHand } from '@/modules/inventory/service';
 import { applyMapping, exportCatalogue, importCatalogue, type Mapping, parseCatalogue, previewCatalogue, suggestMapping, TEMPLATE_COLUMNS } from './import';
+import { attachPhoto, matchPhotos } from './photos';
 import { findByBarcode, searchSizes, staffItems } from './service';
 
 // The back-office catalogue import/export (client request, 7 Nov). Stateless: the page sends the file with each step,
@@ -71,6 +72,25 @@ export const runCatalogueImport = action(z.object({ file, mapping, from: z.coerc
 
 /** The whole catalogue in the import's format, to edit in Excel and import again. */
 export const exportCatalogueFile = action(z.object({}), roles, async (_, { payload }) => ({ name: `golden-grape-catalogue-${today()}.csv`, csv: await exportCatalogue(payload) }));
+
+// Product photos in bulk (client request, 31 Dec), for those who may add photos to the library (managers).
+const photoRoles = { roles: ['manager' as const] };
+
+/** Step 1: the product each file name belongs to, or why it has none. Only names and sizes are sent, nothing written. */
+export const checkPhotos = action(
+  z.object({ files: z.array(z.object({ name: z.string().max(255), size: z.number().int().min(0) })).min(1).max(5000) }),
+  photoRoles,
+  (input, { payload }) => matchPhotos(payload, input.files),
+);
+
+/** Step 2, once per file (a request carries 20 MB at most): the photo joins its product, found again from its name. */
+export const importPhoto = action(z.object({ file: z.instanceof(File) }), photoRoles, async (input, { payload, user }) => {
+  const { status, product } = await attachPhoto(payload, input.file);
+  if (status !== 'same') {
+    await audit(payload, { user: user.id, action: 'catalogue.photo', collection: 'products', id: product.id, ref: product.name, after: { photo: input.file.name, replaced: status === 'replace' } });
+  }
+  return { status };
+});
 
 // ---------------------------------------------------------------------------------------------------------------
 // Staff phone screens (M3.1 T2): one scanned code or a few typed words → product cards with the stock on hand.

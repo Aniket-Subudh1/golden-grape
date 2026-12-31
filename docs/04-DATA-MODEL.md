@@ -23,7 +23,7 @@ These are all Payload collections and globals on MongoDB. Rules that apply to ev
 Access: read is Staff(any) for itself and admin/manager for everyone; create, update and delete are admin only. Field `roles` can only be updated by an admin, and an admin cannot remove their own `admin` role.
 
 ### `media` (upload)
-`alt` L (required, used for ALT text, V-SEO), `caption` L. Image sizes: `thumb` 400, `card` 800, `hero` 1920, all WebP. Storage is a private S3 bucket (02 §7); files are served through Payload, local `./media` when S3 is not configured. Access: public read; create and update by Staff(admin, manager).
+`alt` L (required, used for ALT text, V-SEO), `caption` L. `importName` (`<sku>` or `<sku>_<n>`) and `importSize` (bytes) are hidden and set by the bulk photo import only (02 §6). Image sizes: `thumb` 400, `card` 800, `hero` 1920, all WebP. Storage is a private S3 bucket (02 §7); files are served through Payload, local `./media` when S3 is not configured. Access: public read; create and update by Staff(admin, manager).
 
 ### `pages`
 `title` L, `slug` (unique, index), `layout` (blocks, see 05 §4: `hero`, `richText`, `mediaText`, `cardGrid`, `cta`, `faq`), `seo` group (`title` L, `description` L, `image`), `status` (draft/published, Payload drafts on). Access: published docs are public; Staff(admin, manager) otherwise.
